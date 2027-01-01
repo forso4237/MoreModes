@@ -1,6 +1,6 @@
 global using BTD_Mod_Helper.Extensions;
-using MelonLoader;
 using BTD_Mod_Helper;
+using MelonLoader;
 using MoreModes;
 
 [assembly: MelonInfo(typeof(MoreModes.MoreModes), ModHelperData.Name, ModHelperData.Version, ModHelperData.RepoOwner)]
@@ -11,8 +11,7 @@ namespace MoreModes;
 
 public class MoreModes : BloonsTD6Mod
 {
-    public override void OnApplicationStart()
-    {
-        ModHelper.Msg<MoreModes>("MoreModes loaded!");
-    }
+    public override void OnMatchEnd() => Market.TowerCosts.Restore();
+
+    public override void OnRestart() => Modes.MoreMode.Current?.OnRestarted();
 }
